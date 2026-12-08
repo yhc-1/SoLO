@@ -40,7 +40,11 @@ body {
 }
 h1 { font-size: clamp(26px, 4.2vw, 40px); line-height: 1.2; margin: 0 auto 14px; max-width: 860px; font-weight: 700; }
 .acr { color: var(--accent); }
-.authors { color: var(--muted); margin: 0 0 22px; }
+.authors { font-size: 19px; margin: 0 0 4px; }
+.authors .au { margin: 0 12px; white-space: nowrap; }
+.affil { color: var(--muted); margin: 0 0 4px; text-align: center; }
+.notes { color: var(--muted); font-size: 13.5px; margin: 0 0 22px; text-align: center; }
+.hero p { text-align: center; }
 
 .links { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
 .btn {
