@@ -1,0 +1,57 @@
+// Clips play (muted) while they are on screen and pause when they leave; the carousel switches between the two courses of Figure 8.
+(function () {
+  var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var videos = Array.prototype.slice.call(document.querySelectorAll("video"));
+
+  function shown(v) { return v.offsetParent !== null; }
+  function play(v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+
+  if (!still && "IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        var v = e.target;
+        if (e.isIntersecting && e.intersectionRatio >= 0.6 && shown(v)) { if (!v.dataset.stopped) play(v); }
+        else v.pause();
+      });
+    }, { threshold: [0, 0.6] });
+    videos.forEach(function (v) {
+      // a pause by the reader is respected until they press play again
+      v.addEventListener("pause", function () { if (v.dataset.byUser) v.dataset.stopped = "1"; });
+      v.addEventListener("play", function () { delete v.dataset.stopped; });
+      v.addEventListener("pointerdown", function () { v.dataset.byUser = "1"; setTimeout(function () { delete v.dataset.byUser; }, 400); });
+      io.observe(v);
+    });
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll("[data-carousel]"), function (c) {
+    var slides = Array.prototype.slice.call(c.querySelectorAll(".slide"));
+    var title = c.querySelector(".ctitle"), at = 0;
+    function go(n) {
+      slides[at].classList.remove("is-on");
+      slides[at].querySelector("video").pause();
+      at = (n + slides.length) % slides.length;
+      slides[at].classList.add("is-on");
+      title.textContent = (at + 1) + " / " + slides.length + "  ·  " + slides[at].dataset.title;
+      if (!still) play(slides[at].querySelector("video"));
+    }
+    c.querySelector("[data-prev]").addEventListener("click", function () { go(at - 1); });
+    c.querySelector("[data-next]").addEventListener("click", function () { go(at + 1); });
+    c.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowLeft") go(at - 1);
+      if (e.key === "ArrowRight") go(at + 1);
+    });
+    title.textContent = "1 / " + slides.length + "  ·  " + slides[0].dataset.title;
+  });
+
+  // highlight the section in view in the top bar
+  var links = Array.prototype.slice.call(document.querySelectorAll(".story a"));
+  if ("IntersectionObserver" in window) {
+    var so = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        links.forEach(function (a) { a.classList.toggle("is-here", a.getAttribute("href") === "#" + e.target.id); });
+      });
+    }, { rootMargin: "-40% 0px -55% 0px" });
+    links.forEach(function (a) { var t = document.querySelector(a.getAttribute("href")); if (t) so.observe(t); });
+  }
+})();

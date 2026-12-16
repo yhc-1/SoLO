@@ -37,13 +37,10 @@
 
 <main class="wrap">
 
-  <figure class="teaser">
-    <img src="static/images/teaser.jpg" alt="Three humanoids on a sharp high-speed turn: one falls, one drifts off the reference path, SoLO stays balanced and on the path.">
-    <figcaption><b>Failure modes of high-speed trajectory tracking versus SoLO.</b>
-      On a sharp turn, an unstable controller falls (<i>High Speed Failing</i>), while a path-underspecified tracker
-      remains upright but drifts from the reference (<i>Large Tracking Error</i>). SoLO (red) stays balanced and on the
-      trajectory (<i>Robust Trajectory Tracking</i>).</figcaption>
-  </figure>
+  <nav class="story" aria-label="Sections">
+    <a href="#problem">Problem</a><a href="#interface">Interface</a><a href="#reward">Reward</a><a href="#emergent">Emergent turning</a>
+    <a href="#speed">Speed control</a><a href="#path">Path following</a><a href="#timed">Timed tracking</a><a href="#bibtex">BibTeX</a>
+  </nav>
 
   <section class="tldr">
     <p><b>TL;DR</b> One lookahead target is the entire command. Accelerating, turning and recovering are learned by the
@@ -51,8 +48,14 @@
       controller into a speed tracker without retraining.</p>
   </section>
 
-  <section>
-    <h2>Abstract</h2>
+  <section class="stats" aria-label="Key results">
+    <div><span class="num">0.20&nbsp;m</span><span class="lbl">mean cross-track error on 50 courses<br>(PACER 0.46&nbsp;m)</span></div>
+    <div><span class="num">90.6%</span><span class="lbl">course completion at 2&ndash;5&nbsp;m/s<br>(PACER 78.9%)</span></div>
+    <div><span class="num">96%</span><span class="lbl">of 1,300 basketball trajectories<br>within a 1&nbsp;m corridor</span></div>
+  </section>
+
+  <details class="abstract">
+    <summary>Abstract</summary>
     <p>Recent advances in latent humanoid control have enabled high-level skills such as playing tennis and soccer, yet
       trajectory tracking, reproducing a target path at a commanded speed, remains underexplored for latent policies.
       Existing interfaces either command explicit speeds, which leave the path unspecified and yield jerky corrective
@@ -71,68 +74,167 @@
       Ablations confirm that over-specification hurts: enlarging the observation to a ten-waypoint window substantially
       degrades performance, and replacing the sparse reward with dense Gaussian shaping degrades high-speed path
       following, indicating that simplicity itself is what makes the interface robust.</p>
+  </details>
+
+  <p class="howto">This page walks through the paper one figure at a time. Each clip is rendered from recorded simulation
+    rollouts of the trained policies and plays when it scrolls into view; the paper figure it animates sits right below it.</p>
+
+  <section class="step" id="problem">
+    <p class="kicker">1 &middot; The problem</p>
+    <h2>Same course, same speed, three outcomes</h2>
+    <p>Three latent humanoid controllers follow one reference path at 5&nbsp;m/s. The humanoid and the course are the same;
+      what differs is how the planner tells each one where to go. On the first sharp turn one falls, one stays upright but
+      drifts wide of the path, and SoLO (red) stays on it.</p>
+    <div class="clip">
+      <video src="static/videos/fig01_sharp_turn.mp4" poster="static/videos/fig01_sharp_turn.jpg" muted loop playsinline controls preload="none" aria-label="Three humanoids follow the same curved course at 5 m/s: the window-based one falls, the speed-based one drifts wide, SoLO stays on the path."></video>
+    </div>
+    <figure class="paperfig">
+      <img src="static/images/teaser.jpg" alt="Three humanoids on a sharp high-speed turn: one falls, one drifts off the reference path, SoLO stays balanced and on the path.">
+      <figcaption><b>Figure 1. Failure modes of high-speed trajectory tracking versus SoLO.</b> On a sharp turn, an unstable controller falls (<i>High Speed Failing</i>), while a path-underspecified tracker remains upright but drifts from the reference (<i>Large Tracking Error</i>). SoLO (red) stays balanced and on the trajectory (<i>Robust Trajectory Tracking</i>).</figcaption>
+    </figure>
   </section>
 
-  <section class="stats" aria-label="Key results">
-    <div><span class="num">0.20&nbsp;m</span><span class="lbl">mean cross-track error on 50 courses<br>(PACER 0.46&nbsp;m)</span></div>
-    <div><span class="num">90.6%</span><span class="lbl">course completion at 2&ndash;5&nbsp;m/s<br>(PACER 78.9%)</span></div>
-    <div><span class="num">96%</span><span class="lbl">of 1,300 basketball trajectories<br>within a 1&nbsp;m corridor</span></div>
-  </section>
-
-  <section>
-    <h2>Method</h2>
-    <figure>
+  <section class="step" id="interface">
+    <p class="kicker">2 &middot; The interface</p>
+    <h2>Three ways to tell a humanoid where to go</h2>
+    <p>The difference lies in the command. The clip shows what each policy is trained on, then how a planner drives it
+      along a path.</p>
+    <ul class="trio">
+      <li><span class="dot pacer"></span><b>Window-based (PACER).</b> A dense window of timed waypoints. It over-specifies the
+        future motion and produces sliding gaits that break down in sharp, high-speed turns.</li>
+      <li><span class="dot pulse"></span><b>Speed-based (PULSE).</b> An explicit speed command. It leaves the path
+        unspecified and yields jerky corrective motion.</li>
+      <li><span class="dot solo"></span><b>SoLO (ours).</b> A single lookahead target: one position expressed relative to the
+        humanoid. It is trained only to reach a static goal; at inference the planner slides the goal along the path.</li>
+    </ul>
+    <div class="clip">
+      <video src="static/videos/fig03_interfaces.mp4" poster="static/videos/fig03_interfaces.jpg" muted loop playsinline controls preload="none" aria-label="The training task and the inference command of the window-based, the speed-based and the single-goal interface, one after another."></video>
+    </div>
+    <figure class="paperfig">
       <img src="static/images/overview.png" alt="SoLO architecture: a planner places a lookahead target on the path; the SoLO policy predicts a residual over the frozen PULSE latent, decoded by a frozen low-level network into joint actions.">
-      <figcaption><b>Overview of SoLO.</b> A classical high-level planner (e.g., pure pursuit) places a single lookahead
-        target <i>P</i><sub>goal</sub> on the reference path. The trainable mid-level policy &pi;<sub>SoLO</sub> takes
-        proprioception <i>O<sub>t</sub></i> and <i>P</i><sub>goal</sub> and predicts a residual &Delta;<i>z<sub>t</sub></i>
-        over the frozen PULSE latent mean; the resulting latent is decoded by a frozen low-level network into joint actions.
-        SoLO is trained only to reach a single static target, yet at inference the planner slides the target continuously
-        along the path, and chasing this moving target yields robust, smooth trajectory tracking without retraining.</figcaption>
+      <figcaption><b>Figure 3. Overview of SoLO.</b> A classical high-level planner (e.g., pure pursuit) places a single lookahead target <i>P</i><sub>goal</sub> on the reference path. The trainable mid-level policy &pi;<sub>SoLO</sub> takes proprioception <i>O<sub>t</sub></i> and <i>P</i><sub>goal</sub> and predicts a residual &Delta;<i>z<sub>t</sub></i> over the frozen PULSE latent mean; the resulting latent is decoded by a frozen low-level network into joint actions. SoLO is trained only to reach a single static target, yet at inference the planner slides the target continuously along the path, and chasing this moving target yields robust, smooth trajectory tracking without retraining.</figcaption>
     </figure>
-    <figure>
+  </section>
+
+  <section class="step" id="reward">
+    <p class="kicker">3 &middot; Training</p>
+    <h2>Reward only on arrival</h2>
+    <p>SoLO is rewarded sparsely, for reaching the goal. The obvious alternative, a dense reward that grows as the
+      humanoid gets closer, changes how the reach ends: the policy brakes hard to collect reward near the goal and
+      slides into it. Both policies below use the same recipe; the reward shape is the only difference.</p>
+    <div class="clip">
+      <video src="static/videos/fig04_reward_slide.mp4" poster="static/videos/fig04_reward_slide.jpg" muted loop playsinline controls preload="none" aria-label="The same reach to a fixed goal with the sparse-reward policy and the Gaussian-reward policy; the last second is replayed at quarter speed with marks where the feet touch the ground."></video>
+    </div>
+    <figure class="paperfig narrow">
+      <img src="static/images/fig_reward_slide.png" alt="Overlaid rollout frames of a reach to a fixed goal with the sparse and the Gaussian reward.">
+      <figcaption><b>Figure 4. Dense reward slides into the goal.</b> Overlaid rollout frames on a fixed-target reach (red post: goal); identical recipe, reward shape the only difference. <i>Sparse (ours):</i> the agent runs up and plants a final step. <i>Gaussian (dense):</i> per-step reward peaks at the target, so the policy brakes as hard as it can to farm it; the last three poses show the collapsed stride skating into the post, destabilizing the finish.</figcaption>
+    </figure>
+  </section>
+
+  <section class="step" id="emergent">
+    <p class="kicker">4 &middot; What the policy learns on its own</p>
+    <h2>Turning and recovering are not commanded</h2>
+    <p>Only a static point goal is ever given. Released at 3&nbsp;m/s with headings far off the goal, the policy curves
+      back to it; from one running start it reaches goals in every direction, including directly behind. Both the
+      curvature and the speed of these paths are emergent. Trails are coloured by speed.</p>
+    <div class="clip">
+      <video src="static/videos/fig05_curved.mp4" poster="static/videos/fig05_curved.jpg" muted loop playsinline controls preload="none" aria-label="Fifteen reaches released at 3 m/s with different initial headings curve back to one goal; trails coloured by speed."></video>
+    </div>
+    <div class="clip">
+      <video src="static/videos/figS2_fan.mp4" poster="static/videos/figS2_fan.jpg" muted loop playsinline controls preload="none" aria-label="Reaches from one running start to goals in twelve directions at 3, 6, 9 and 12 m; trails coloured by speed."></video>
+    </div>
+    <div class="grid2">
+      <figure class="paperfig">
+      <img src="static/images/fig_curvature.png" alt="Speed-coloured reach rollouts from a fixed spawn speed across a grid of initial headings.">
+      <figcaption><b>Figure 5. Emergent curved recovery from our method.</b> Speed-colored reach rollouts from a fixed 3.0&nbsp;m/s spawn across a grid of initial headings. Only a static point goal is commanded.</figcaption>
+    </figure>
+      <figure class="paperfig">
+      <img src="static/images/fig_fanout.png" alt="Reach paths from one start to point goals in all directions and at distances of 1 to 12 m, coloured by speed.">
+      <figcaption><b>Figure S2 (supplementary). Omnidirectional reach fan.</b> From one start facing +<i>x</i> (triangle), SoLO reaches point goals across the full &minus;&pi; to &pi; range and 1&ndash;12&nbsp;m distances; paths are coloured by emergent speed. Reaching directly behind requires a turn-around from a near-stationary start; forward and side targets are reached in motion.</figcaption>
+    </figure>
+    </div>
+  </section>
+
+  <section class="step" id="speed">
+    <p class="kicker">5 &middot; Speed control</p>
+    <h2>The distance to the goal sets the speed</h2>
+    <p>Farther targets induce faster motion. Holding the goal a fixed distance ahead gives a steady cruise speed, and a
+      simple calibrated polynomial that maps commanded speed to lookahead distance turns the same controller into a
+      speed tracker, with no explicit speed command and no retraining.</p>
+    <div class="clip">
+      <video src="static/videos/fig06_lookahead.mp4" poster="static/videos/fig06_lookahead.jpg" muted loop playsinline controls preload="none" aria-label="Seven humanoids run with the goal held 1 to 7 m ahead; the farther the goal, the faster the run, and the speed against distance curve builds beside them."></video>
+    </div>
+    <figure class="paperfig">
+      <img src="static/images/fig_ds_speed_profile.png" alt="Realized cruise speed against lookahead distance, and commanded against realized speed after inverting the map.">
+      <figcaption><b>Figure 6.</b> <i>Left:</i> Realized cruise speed vs. lookahead <i>P</i><sub>goal</sub>. <i>Right:</i> Inverting this map turns one anchor knob into a speed controller, with no explicit speed command and no retraining.</figcaption>
+    </figure>
+    <h3>Changing speed on the fly</h3>
+    <p>The commanded speed switches for all three interfaces at the same instant, first from 2 to 5&nbsp;m/s, then from
+      5 to 2&nbsp;m/s. Each run ends on a frozen frame showing how long each one took to reach the new speed.</p>
+    <div class="clip">
+      <video src="static/videos/fig02_speed_steps.mp4" poster="static/videos/fig02_speed_steps.jpg" muted loop playsinline controls preload="none" aria-label="Side by side speed steps: the three interfaces accelerate from 2 to 5 m/s and brake from 5 to 2 m/s; SoLO reaches the commanded speed first."></video>
+    </div>
+    <figure class="paperfig">
       <img src="static/images/fig_reaction3.png" alt="Speed step responses of SoLO, PACER and PULSE when accelerating and braking on a straight course.">
-      <figcaption><b>A single lookahead goal turns one frozen latent controller into a crisp, retrain-free speed tracker.</b>
-        Speed step response on a straight course. <i>Left:</i> accelerate 2&rarr;{3,4,5}&nbsp;m/s; <i>right:</i> brake
-        5&rarr;{4,3,2}&nbsp;m/s. SoLO (red) settles fastest to clean plateaus at the commanded speeds; the dense-window
-        baseline PACER (blue) nearly stops on the hard brake; the explicit speed-command pipeline PULSE (green) settles to
-        undershot levels.</figcaption>
+      <figcaption><b>Figure 2. A single lookahead goal turns one frozen latent controller into a crisp, retrain-free speed tracker.</b> Speed step response on a straight course. <i>Left:</i> accelerate 2&rarr;{{3,4,5}}&nbsp;m/s; <i>right:</i> brake 5&rarr;{{4,3,2}}&nbsp;m/s. SoLO (red) settles fastest to clean plateaus at the commanded speeds; the dense-window baseline PACER (blue) nearly stops on the hard brake; the explicit speed-command pipeline PULSE (green) settles to undershot levels.</figcaption>
     </figure>
   </section>
 
-  <section>
-    <h2>Path following</h2>
+  <section class="step" id="path">
+    <p class="kicker">6 &middot; Result: path following</p>
+    <h2>Staying on the path at matched speed</h2>
+    <p>All three follow the same reference at the same commanded speed of 3&nbsp;m/s. Use the arrows to switch between
+      the two courses of the paper figure. Across the 50-course benchmark at 2&ndash;5&nbsp;m/s, SoLO reaches a mean
+      cross-track error of 0.20&nbsp;m and a 90.6% completion rate, against 0.46&nbsp;m and 78.9% for the dense-window
+      PACER baseline.</p>
+    <div class="carousel" data-carousel aria-roledescription="carousel" aria-label="Path following examples">
+      <div class="slides">
+        <div class="slide is-on" data-title="Ring with eight lobes">
+          <video src="static/videos/fig08_ring.mp4" poster="static/videos/fig08_ring.jpg" muted loop playsinline controls preload="none" aria-label="The three interfaces follow a ring with eight lobes at 3 m/s."></video>
+        </div>
+        <div class="slide" data-title="Random curved course">
+          <video src="static/videos/fig08_curved_course.mp4" poster="static/videos/fig08_curved_course.jpg" muted loop playsinline controls preload="none" aria-label="The three interfaces follow a random curved course at 3 m/s."></video>
+        </div>
+      </div>
+      <button type="button" class="cbtn prev" data-prev aria-label="Previous course">&#8592;</button>
+      <button type="button" class="cbtn next" data-next aria-label="Next course">&#8594;</button>
+      <p class="ctitle" aria-live="polite"></p>
+    </div>
     <div class="grid2">
-      <figure>
-        <img src="static/images/fig_pareto_gb.png" alt="Cross-track error versus finish time at matched commanded speed for SoLO, PACER and PULSE.">
-        <figcaption>Cross-track error vs. finish time at matched commanded speed, averaged over the courses completed by
-          all three methods. Lower-left is better.</figcaption>
-      </figure>
-      <figure>
-        <img src="static/images/fig_qual_headline.png" alt="Qualitative path-following examples at 3 m/s.">
-        <figcaption>Path following at matched speed (<i>V</i>&nbsp;=&nbsp;3&nbsp;m/s).</figcaption>
-      </figure>
+      <figure class="paperfig">
+      <img src="static/images/fig_qual_headline.png" alt="Qualitative path-following examples at 3 m/s.">
+      <figcaption><b>Figure 8.</b> Path following at matched speed (<i>V</i>&nbsp;=&nbsp;3&nbsp;m/s).</figcaption>
+    </figure>
+      <figure class="paperfig">
+      <img src="static/images/fig_pareto_gb.png" alt="Cross-track error versus finish time at matched commanded speed for SoLO, PACER and PULSE.">
+      <figcaption><b>Figure 7.</b> Cross-track error vs. finish time at matched commanded speed, averaged over the courses completed by all three methods. Lower-left is better.</figcaption>
+    </figure>
     </div>
   </section>
 
-  <section>
-    <h2>Tracking real basketball trajectories</h2>
+  <section class="step" id="timed">
+    <p class="kicker">7 &middot; Result: timed trajectory tracking</p>
+    <h2>Keeping a schedule on real basketball trajectories</h2>
+    <p>Here the reference also carries a schedule: the yellow marker is where the trajectory says the player should
+      be, and the path appears on the floor as it becomes due. On 1,300 real basketball-player trajectories, SoLO
+      reproduces 96% within a 1&nbsp;m corridor across speeds from 0.5 to 7&nbsp;m/s, while the baselines degrade sharply
+      at speed.</p>
+    <div class="clip">
+      <video src="static/videos/fig10_timed.mp4" poster="static/videos/fig10_timed.jpg" muted loop playsinline controls preload="none" aria-label="The three interfaces track two long basketball trajectories against a scheduled position marker."></video>
+    </div>
     <div class="grid2">
-      <figure>
-        <img src="static/images/fig_clean_rate.png" alt="Clean rate per 0.5 m/s speed bin for SoLO, PACER and PULSE on 1,300 basketball trajectories.">
-        <figcaption>Timed trajectory tracking on 1,300 real basketball-player trajectories: clean rate per 0.5&nbsp;m/s
-          speed bin after backoff (solid) and on the first attempt (dashed), mean over 3 evaluation seeds. Shaded region:
-          beyond every method's training range.</figcaption>
-      </figure>
-      <figure>
-        <img src="static/images/fig_qual_traj.png" alt="Progress snapshots of SoLO on two long basketball trajectories.">
-        <figcaption>Progress snapshots on two long real basketball trajectories. The reference paths are drawn up to the
-          scheduled position.</figcaption>
-      </figure>
+      <figure class="paperfig">
+      <img src="static/images/fig_qual_traj.png" alt="Progress snapshots of SoLO on two long basketball trajectories.">
+      <figcaption><b>Figure 10.</b> Progress snapshots on two long real basketball trajectories. The reference paths are drawn up to the scheduled position.</figcaption>
+    </figure>
+      <figure class="paperfig">
+      <img src="static/images/fig_clean_rate.png" alt="Clean rate per 0.5 m/s speed bin for SoLO, PACER and PULSE on 1,300 basketball trajectories.">
+      <figcaption><b>Figure 9.</b> Timed trajectory tracking on 1,300 real basketball-player trajectories: clean rate per 0.5&nbsp;m/s speed bin after backoff (solid) and on the first attempt (dashed), mean over 3 evaluation seeds. Shaded region: beyond every method's training range.</figcaption>
+    </figure>
     </div>
   </section>
 
-  <section>
+  <section id="bibtex">
     <h2>BibTeX</h2>
     <!-- TODO: replace with the final AAAI citation once proceedings details are known -->
     <pre class="bib"><code>@inproceedings{solo2027,
@@ -151,5 +253,6 @@
   <div class="wrap">Code, trained weights and evaluation scripts will be released in this repository.</div>
 </footer>
 
+<script src="static/js/page.js"></script>
 </body>
 </html>
