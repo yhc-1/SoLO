@@ -36,17 +36,10 @@
 <main class="wrap">
 
   <section class="step" id="problem">
-    <h2>Same course, same speed, three outcomes</h2>
-    <p>Three latent humanoid controllers follow one reference path at 5&nbsp;m/s. The humanoid and the course are the same;
-      what differs is how the planner tells each one where to go. On the first sharp turn one falls, one stays upright but
-      drifts wide of the path, and SoLO (red) stays on it.</p>
+    <img class="strip" src="static/images/teaser_interfaces.png" alt="Three command interfaces: a window of timed waypoints (window based), a single lookahead goal (SoLO, ours), and a speed with a yaw rate (speed based).">
     <div class="clip">
       <video src="static/videos/fig01_sharp_turn.mp4" poster="static/videos/fig01_sharp_turn.jpg" muted loop playsinline controls preload="none" aria-label="Three humanoids follow the same curved course at 5 m/s: the window-based one falls, the speed-based one drifts wide, SoLO stays on the path."></video>
     </div>
-    <figure class="paperfig">
-      <img src="static/images/teaser.jpg" alt="Three humanoids on a sharp high-speed turn: one falls, one drifts off the reference path, SoLO stays balanced and on the path.">
-      <figcaption><b>Figure 1. Failure modes of high-speed trajectory tracking versus SoLO.</b> On a sharp turn, an unstable controller falls (<i>High Speed Failing</i>), while a path-underspecified tracker remains upright but drifts from the reference (<i>Large Tracking Error</i>). SoLO (red) stays balanced and on the trajectory (<i>Robust Trajectory Tracking</i>).</figcaption>
-    </figure>
     <div class="tldr">
     <p><b>TL;DR</b> One lookahead target is the entire command. Accelerating, turning and recovering are learned by the
       policy rather than dictated by a planner, and a calibrated mapping from speed to lookahead distance turns the same
