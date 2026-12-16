@@ -36,7 +36,6 @@
 <main class="wrap">
 
   <section class="step" id="problem">
-    <p class="kicker">1 &middot; The problem</p>
     <h2>Same course, same speed, three outcomes</h2>
     <p>Three latent humanoid controllers follow one reference path at 5&nbsp;m/s. The humanoid and the course are the same;
       what differs is how the planner tells each one where to go. On the first sharp turn one falls, one stays upright but
@@ -56,7 +55,7 @@
   </section>
 
   <section class="step" id="interface">
-    <p class="kicker">2 &middot; The interface</p>
+    <p class="kicker">1 &middot; The interface</p>
     <h2>Three ways to tell a humanoid where to go</h2>
     <p>The difference lies in the command. The clip shows what each policy is trained on, then how a planner drives it
       along a path.</p>
@@ -78,7 +77,7 @@
   </section>
 
   <section class="step" id="reward">
-    <p class="kicker">3 &middot; Training</p>
+    <p class="kicker">2 &middot; Training</p>
     <h2>Reward only on arrival</h2>
     <p>SoLO is rewarded sparsely, for reaching the goal. The obvious alternative, a dense reward that grows as the
       humanoid gets closer, changes how the reach ends: the policy brakes hard to collect reward near the goal and
@@ -93,7 +92,7 @@
   </section>
 
   <section class="step" id="emergent">
-    <p class="kicker">4 &middot; What the policy learns on its own</p>
+    <p class="kicker">3 &middot; What the policy learns on its own</p>
     <h2>Turning and recovering are not commanded</h2>
     <p>Only a static point goal is ever given. Released at 3&nbsp;m/s with headings far off the goal, the policy curves
       back to it; from one running start it reaches goals in every direction, including directly behind. Both the
@@ -117,7 +116,7 @@
   </section>
 
   <section class="step" id="speed">
-    <p class="kicker">5 &middot; Speed control</p>
+    <p class="kicker">4 &middot; Speed control</p>
     <h2>The distance to the goal sets the speed</h2>
     <p>Farther targets induce faster motion. Holding the goal a fixed distance ahead gives a steady cruise speed, and a
       simple calibrated polynomial that maps commanded speed to lookahead distance turns the same controller into a
@@ -142,7 +141,7 @@
   </section>
 
   <section class="step" id="path">
-    <p class="kicker">6 &middot; Result: path following</p>
+    <p class="kicker">5 &middot; Result: path following</p>
     <h2>Staying on the path at matched speed</h2>
     <p>All three follow the same reference at the same commanded speed of 3&nbsp;m/s. Use the arrows to switch between
       the two courses of the paper figure. Across the 50-course benchmark at 2&ndash;5&nbsp;m/s, SoLO reaches a mean
@@ -174,7 +173,7 @@
   </section>
 
   <section class="step" id="timed">
-    <p class="kicker">7 &middot; Result: timed trajectory tracking</p>
+    <p class="kicker">6 &middot; Result: timed trajectory tracking</p>
     <h2>Keeping a schedule on real basketball trajectories</h2>
     <p>Here the reference also carries a schedule: the yellow marker is where the trajectory says the player should
       be, and the path appears on the floor as it becomes due. On 1,300 real basketball-player trajectories, SoLO

@@ -32,7 +32,7 @@ body {
 }
 .wrap { max-width: 960px; margin: 0 auto; padding: 0 16px; }
 
-.hero { text-align: center; padding: 56px 0 28px; }
+.hero { text-align: center; padding: 56px 0 8px; }
 .venue {
   display: inline-block; margin: 0 0 14px; padding: 3px 12px;
   border: 1px solid var(--line); border-radius: 999px;
@@ -165,5 +165,5 @@ html { scroll-behavior: smooth; }
 }
 .authors .au:hover::after, .authors .au:focus::after { opacity: 1; visibility: visible; }
 .step .tldr { margin: 0 0 20px; }
-main > .step:first-child { margin-top: 40px; }
+main > .step:first-child { margin-top: 20px; }
 @media (max-width: 640px) { .authors { position: relative; } .authors .au { position: static; } }
