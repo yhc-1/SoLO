@@ -17,11 +17,10 @@
     <p class="venue">AAAI 2027</p>
     <h1><span class="acr">SoLO</span>: Single-lookahead Latent Humanoid c<span class="acr">O</span>ntroller for Robust Trajectory Tracking</h1>
     <p class="authors">
-      <span class="au">Yuhao Chen<sup>1,&dagger;</sup></span>
-      <span class="au">Yifeng Xu<sup>2,*</sup></span>
+      <span class="au" tabindex="0" data-note="Corresponding author">Yuhao Chen<sup>1,&dagger;</sup></span>
+      <span class="au" tabindex="0" data-note="Work done while a research intern at the University of Waterloo">Yifeng Xu<sup>2,*</sup></span>
     </p>
     <p class="affil"><sup>1</sup>University of Waterloo&ensp;&ensp;<sup>2</sup>Independent Researcher</p>
-    <p class="notes"><sup>&dagger;</sup>Corresponding author&ensp;&ensp;<sup>*</sup>Work done while a research intern at the University of Waterloo</p>
 
     <nav class="links">
       <a class="btn" href="https://arxiv.org/abs/2612.14127" target="_blank" rel="noopener">
@@ -36,48 +35,6 @@
 
 <main class="wrap">
 
-  <nav class="story" aria-label="Sections">
-    <a href="#problem">Problem</a><a href="#interface">Interface</a><a href="#reward">Reward</a><a href="#emergent">Emergent turning</a>
-    <a href="#speed">Speed control</a><a href="#path">Path following</a><a href="#timed">Timed tracking</a><a href="#bibtex">BibTeX</a>
-  </nav>
-
-  <section class="tldr">
-    <p><b>TL;DR</b> One lookahead target is the entire command. Accelerating, turning and recovering are learned by the
-      policy rather than dictated by a planner, and a calibrated mapping from speed to lookahead distance turns the same
-      controller into a speed tracker without retraining.</p>
-  </section>
-
-  <section class="stats" aria-label="Key results">
-    <div><span class="num">0.20&nbsp;m</span><span class="lbl">mean cross-track error on 50 courses<br>(PACER 0.46&nbsp;m)</span></div>
-    <div><span class="num">90.6%</span><span class="lbl">course completion at 2&ndash;5&nbsp;m/s<br>(PACER 78.9%)</span></div>
-    <div><span class="num">96%</span><span class="lbl">of 1,300 basketball trajectories<br>within a 1&nbsp;m corridor</span></div>
-  </section>
-
-  <details class="abstract">
-    <summary>Abstract</summary>
-    <p>Recent advances in latent humanoid control have enabled high-level skills such as playing tennis and soccer, yet
-      trajectory tracking, reproducing a target path at a commanded speed, remains underexplored for latent policies.
-      Existing interfaces either command explicit speeds, which leave the path unspecified and yield jerky corrective
-      motion, or prescribe dense windows of timed waypoints, which over-specify the future motion and produce sliding
-      gaits that break down in sharp, high-speed turns. We propose SoLO, a mid-level controller over a frozen latent skill
-      prior whose entire command is a single lookahead target: one position state expressed relative to the humanoid. How
-      to accelerate, turn, and recover is learned by the policy rather than specified by the planner, and because farther
-      targets induce faster motion, a simple calibrated polynomial mapping from commanded speed to lookahead distance
-      turns the same controller into a speed tracker without retraining. Robustness is injected through training rather
-      than through a richer command: sparse goal-reaching rewards and reference-state initialization over a motion
-      library expose the policy to severely mismatched initial states and goals, from which it learns to resolve them
-      through smooth, natural transitions. On a 50-course benchmark across commanded speeds of 2&ndash;5&nbsp;m/s, SoLO
-      achieves a mean CTE of 0.20&nbsp;m and a 90.6% completion rate, compared with 0.46&nbsp;m and 78.9%,
-      respectively, for the dense-window PACER baseline; on 1,300 real basketball-player trajectories, it reproduces 96%
-      within a 1&nbsp;m corridor across speeds from 0.5 to 7&nbsp;m/s, while baselines degrade sharply at speed.
-      Ablations confirm that over-specification hurts: enlarging the observation to a ten-waypoint window substantially
-      degrades performance, and replacing the sparse reward with dense Gaussian shaping degrades high-speed path
-      following, indicating that simplicity itself is what makes the interface robust.</p>
-  </details>
-
-  <p class="howto">This page walks through the paper one figure at a time. Each clip is rendered from recorded simulation
-    rollouts of the trained policies and plays when it scrolls into view; the paper figure it animates sits right below it.</p>
-
   <section class="step" id="problem">
     <p class="kicker">1 &middot; The problem</p>
     <h2>Same course, same speed, three outcomes</h2>
@@ -91,6 +48,11 @@
       <img src="static/images/teaser.jpg" alt="Three humanoids on a sharp high-speed turn: one falls, one drifts off the reference path, SoLO stays balanced and on the path.">
       <figcaption><b>Figure 1. Failure modes of high-speed trajectory tracking versus SoLO.</b> On a sharp turn, an unstable controller falls (<i>High Speed Failing</i>), while a path-underspecified tracker remains upright but drifts from the reference (<i>Large Tracking Error</i>). SoLO (red) stays balanced and on the trajectory (<i>Robust Trajectory Tracking</i>).</figcaption>
     </figure>
+    <div class="tldr">
+    <p><b>TL;DR</b> One lookahead target is the entire command. Accelerating, turning and recovering are learned by the
+      policy rather than dictated by a planner, and a calibrated mapping from speed to lookahead distance turns the same
+      controller into a speed tracker without retraining.</p>
+    </div>
   </section>
 
   <section class="step" id="interface">

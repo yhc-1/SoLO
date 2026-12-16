@@ -42,7 +42,7 @@ h1 { font-size: clamp(26px, 4.2vw, 40px); line-height: 1.2; margin: 0 auto 14px;
 .acr { color: var(--accent); }
 .authors { font-size: 19px; margin: 0 0 4px; }
 .authors .au { margin: 0 12px; white-space: nowrap; }
-.affil { color: var(--muted); margin: 0 0 4px; text-align: center; }
+.affil { color: var(--muted); margin: 0 0 22px; text-align: center; }
 .notes { color: var(--muted); font-size: 13.5px; margin: 0 0 22px; text-align: center; }
 .hero p { text-align: center; }
 
@@ -154,3 +154,16 @@ html { scroll-behavior: smooth; }
   .cbtn { width: 40px; height: 40px; font-size: 18px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* author notes shown on hover, focus or tap */
+.authors .au { position: relative; cursor: help; outline: none; }
+.authors .au::after {
+  content: attr(data-note); position: absolute; left: 50%; top: calc(100% + 6px); transform: translateX(-50%);
+  background: var(--fg); color: var(--bg); font-size: 13px; line-height: 1.35; padding: 6px 10px; border-radius: 6px;
+  width: max-content; max-width: min(280px, 80vw); white-space: normal; text-align: center;
+  opacity: 0; visibility: hidden; transition: opacity .15s; pointer-events: none; z-index: 20;
+}
+.authors .au:hover::after, .authors .au:focus::after { opacity: 1; visibility: visible; }
+.step .tldr { margin: 0 0 20px; }
+main > .step:first-child { margin-top: 40px; }
+@media (max-width: 640px) { .authors { position: relative; } .authors .au { position: static; } }
