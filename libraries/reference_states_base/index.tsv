@@ -1,0 +1,143 @@
+file	arm	env	ep_len	success	target_speed	target_accel	goal_x	goal_y	peak_xy_speed	final_xy_dist	z_dim
+accel_a0p5_ep000.npz	accel_a0p5	target_accel	15	True		0.500	2.065	1.061	0.145	0.034	32
+accel_a0p5_ep001.npz	accel_a0p5	target_accel	27	True		0.500	9.721	1.866	0.296	0.132	32
+accel_a0p5_ep002.npz	accel_a0p5	target_accel	13	True		0.500	1.846	-1.510	0.130	0.026	32
+accel_a0p5_ep003.npz	accel_a0p5	target_accel	15	True		0.500	2.842	3.777	0.259	0.067	32
+accel_a0p5_ep004.npz	accel_a0p5	target_accel	14	True		0.500	3.521	-5.708	0.137	0.033	32
+accel_a0p5_ep005.npz	accel_a0p5	target_accel	20	True		0.500	9.521	-1.459	0.497	0.182	32
+accel_a0p5_ep006.npz	accel_a0p5	target_accel	25	True		0.500	6.981	-4.860	0.345	0.154	32
+accel_a0p5_ep007.npz	accel_a0p5	target_accel	27	True		0.500	5.157	2.249	0.296	0.132	32
+accel_a0p5_ep008.npz	accel_a0p5	target_accel	11	True		0.500	6.637	-6.775	0.159	0.037	32
+accel_a0p5_ep009.npz	accel_a0p5	target_accel	22	True		0.500	4.635	-0.397	0.207	0.059	32
+accel_a0p5_ep010.npz	accel_a0p5	target_accel	28	True		0.500	1.805	-1.263	0.353	0.134	32
+accel_a0p5_ep011.npz	accel_a0p5	target_accel	15	True		0.500	1.187	1.783	0.145	0.034	32
+accel_a1p0_ep000.npz	accel_a1p0	target_accel	17	True		1.000	2.065	1.061	0.545	0.110	32
+accel_a1p0_ep001.npz	accel_a1p0	target_accel	19	True		1.000	6.591	6.234	0.647	0.154	32
+accel_a1p0_ep002.npz	accel_a1p0	target_accel	18	True		1.000	2.348	1.419	0.446	0.026	32
+accel_a1p0_ep003.npz	accel_a1p0	target_accel	27	True		1.000	6.909	-2.253	0.779	0.240	32
+accel_a1p0_ep004.npz	accel_a1p0	target_accel	22	True		1.000	3.846	-0.454	0.656	0.194	32
+accel_a1p0_ep005.npz	accel_a1p0	target_accel	17	True		1.000	3.700	-3.877	0.580	0.121	32
+accel_a1p0_ep006.npz	accel_a1p0	target_accel	17	True		1.000	5.444	4.538	0.576	0.120	32
+accel_a1p0_ep007.npz	accel_a1p0	target_accel	17	True		1.000	5.608	-0.391	0.564	0.117	32
+accel_a1p0_ep008.npz	accel_a1p0	target_accel	21	True		1.000	4.406	-1.993	0.647	0.188	32
+accel_a1p0_ep009.npz	accel_a1p0	target_accel	11	True		1.000	5.455	-6.451	0.290	0.030	32
+accel_a1p0_ep010.npz	accel_a1p0	target_accel	18	True		1.000	2.127	-0.306	0.613	0.140	32
+accel_a1p0_ep011.npz	accel_a1p0	target_accel	22	True		1.000	3.634	-5.547	0.664	0.195	32
+accel_a2p0_ep000.npz	accel_a2p0	target_accel	23	True		2.000	2.065	1.061	0.837	0.112	32
+accel_a2p0_ep001.npz	accel_a2p0	target_accel	22	True		2.000	7.789	-0.843	0.894	0.114	32
+accel_a2p0_ep002.npz	accel_a2p0	target_accel	26	True		2.000	3.107	-5.890	0.673	0.073	32
+accel_a2p0_ep003.npz	accel_a2p0	target_accel	29	True		2.000	7.151	3.839	0.863	0.133	32
+accel_a2p0_ep004.npz	accel_a2p0	target_accel	23	True		2.000	9.521	-1.459	0.688	0.055	32
+accel_a2p0_ep005.npz	accel_a2p0	target_accel	24	True		2.000	5.074	6.367	0.900	0.156	32
+accel_a2p0_ep006.npz	accel_a2p0	target_accel	25	True		2.000	4.348	4.106	0.777	0.055	32
+accel_a2p0_ep007.npz	accel_a2p0	target_accel	22	True		2.000	6.637	-6.775	0.890	0.167	32
+accel_a2p0_ep008.npz	accel_a2p0	target_accel	21	True		2.000	1.912	-3.078	0.757	0.059	32
+accel_a2p0_ep009.npz	accel_a2p0	target_accel	20	True		2.000	5.025	1.202	0.926	0.173	32
+accel_a2p0_ep010.npz	accel_a2p0	target_accel	21	True		2.000	3.025	6.378	0.761	0.061	32
+accel_a2p0_ep011.npz	accel_a2p0	target_accel	24	True		2.000	4.052	-0.904	0.875	0.137	32
+combo_pa_3_1_ep000.npz	combo_pa_3_1	target_combo	56	True	0.000	1.000	2.669	1.371	2.495	2.988	32
+combo_pa_3_1_ep001.npz	combo_pa_3_1	target_combo	67	True	0.000	1.000	3.000	-0.007	2.295	2.997	32
+combo_pa_3_1_ep002.npz	combo_pa_3_1	target_combo	61	True	0.000	1.000	1.963	-2.268	2.431	2.916	32
+combo_pa_3_1_ep003.npz	combo_pa_3_1	target_combo	64	True	0.000	1.000	2.947	-0.559	2.552	2.820	32
+combo_pa_3_1_ep004.npz	combo_pa_3_1	target_combo	57	True	0.000	1.000	2.383	1.823	2.404	2.714	32
+combo_pa_3_1_ep005.npz	combo_pa_3_1	target_combo	66	True	0.000	1.000	2.998	-0.113	2.305	3.027	32
+combo_pa_3_1_ep006.npz	combo_pa_3_1	target_combo	51	True	0.000	1.000	1.936	2.292	2.647	2.823	32
+combo_pa_3_1_ep007.npz	combo_pa_3_1	target_combo	56	True	0.000	1.000	2.999	0.080	2.506	2.779	32
+combo_pa_3_1_ep008.npz	combo_pa_3_1	target_combo	58	True	0.000	1.000	1.292	2.707	2.332	2.905	32
+combo_pa_3_1_ep009.npz	combo_pa_3_1	target_combo	73	True	0.000	1.000	1.388	-2.660	2.210	2.847	32
+combo_pa_3_1_ep010.npz	combo_pa_3_1	target_combo	56	True	0.000	1.000	2.483	1.684	2.285	2.725	32
+combo_pa_3_1_ep011.npz	combo_pa_3_1	target_combo	57	True	0.000	1.000	1.334	2.687	2.417	2.730	32
+combo_pa_5_2_ep000.npz	combo_pa_5_2	target_combo	70	True	0.000	2.000	4.448	2.285	3.302	4.799	32
+combo_pa_5_2_ep001.npz	combo_pa_5_2	target_combo	77	True	0.000	2.000	4.504	-2.171	3.241	4.881	32
+combo_pa_5_2_ep002.npz	combo_pa_5_2	target_combo	71	True	0.000	2.000	4.950	0.705	3.331	4.862	32
+combo_pa_5_2_ep003.npz	combo_pa_5_2	target_combo	73	True	0.000	2.000	4.922	-0.879	3.317	4.769	32
+combo_pa_5_2_ep004.npz	combo_pa_5_2	target_combo	69	True	0.000	2.000	3.690	3.374	3.310	4.790	32
+combo_pa_5_2_ep005.npz	combo_pa_5_2	target_combo	75	True	0.000	2.000	4.996	0.189	3.497	4.798	32
+combo_pa_5_2_ep006.npz	combo_pa_5_2	target_combo	72	True	0.000	2.000	4.091	-2.875	3.240	4.790	32
+combo_pa_5_2_ep007.npz	combo_pa_5_2	target_combo	71	True	0.000	2.000	4.996	0.189	3.190	4.744	32
+combo_pa_5_2_ep008.npz	combo_pa_5_2	target_combo	63	True	0.000	2.000	1.444	4.787	4.246	4.974	32
+combo_pa_5_2_ep009.npz	combo_pa_5_2	target_combo	71	True	0.000	2.000	4.685	1.748	3.322	4.782	32
+combo_ps_3_2_ep000.npz	combo_ps_3_2	target_combo	58	True	2.000	0.000	2.669	1.371	2.291	2.739	32
+combo_ps_3_2_ep001.npz	combo_ps_3_2	target_combo	59	True	2.000	0.000	2.322	-1.899	2.289	2.776	32
+combo_ps_3_2_ep002.npz	combo_ps_3_2	target_combo	63	True	2.000	0.000	1.053	-2.809	2.302	2.761	32
+combo_ps_3_2_ep003.npz	combo_ps_3_2	target_combo	57	True	2.000	0.000	1.801	2.399	2.321	2.759	32
+combo_ps_3_2_ep004.npz	combo_ps_3_2	target_combo	53	True	2.000	0.000	2.979	0.352	2.329	2.728	32
+combo_ps_3_2_ep005.npz	combo_ps_3_2	target_combo	64	True	2.000	0.000	1.634	-2.516	2.233	2.854	32
+combo_ps_3_2_ep006.npz	combo_ps_3_2	target_combo	60	True	2.000	0.000	1.898	2.323	2.325	2.705	32
+combo_ps_3_2_ep007.npz	combo_ps_3_2	target_combo	59	True	2.000	0.000	3.000	-0.030	2.326	2.738	32
+combo_ps_3_2_ep008.npz	combo_ps_3_2	target_combo	60	True	2.000	0.000	1.551	-2.568	2.326	2.770	32
+combo_ps_3_2_ep009.npz	combo_ps_3_2	target_combo	60	True	2.000	0.000	3.000	-0.017	2.339	2.742	32
+combo_ps_3_2_ep010.npz	combo_ps_3_2	target_combo	81	True	2.000	0.000	1.900	-2.322	1.981	2.766	32
+combo_ps_3_2_ep011.npz	combo_ps_3_2	target_combo	64	True	2.000	0.000	2.113	-2.130	2.247	2.750	32
+speed_v2p0_ep000.npz	speed_v2p0	target_speed	41	True	2.000		2.065	1.061	2.101	1.192	32
+speed_v2p0_ep001.npz	speed_v2p0	target_speed	40	True	2.000		3.043	2.282	2.101	1.363	32
+speed_v2p0_ep002.npz	speed_v2p0	target_speed	40	True	2.000		2.092	-1.588	2.177	1.217	32
+speed_v2p0_ep003.npz	speed_v2p0	target_speed	35	True	2.000		2.217	-6.632	2.001	1.453	32
+speed_v2p0_ep004.npz	speed_v2p0	target_speed	37	True	2.000		4.009	-2.103	2.159	1.362	32
+speed_v2p0_ep005.npz	speed_v2p0	target_speed	30	True	2.000		3.005	-8.732	2.047	1.202	32
+speed_v2p0_ep006.npz	speed_v2p0	target_speed	36	True	2.000		5.455	-6.451	2.004	1.506	32
+speed_v2p0_ep007.npz	speed_v2p0	target_speed	33	True	2.000		1.417	2.084	2.174	1.125	32
+speed_v2p0_ep008.npz	speed_v2p0	target_speed	26	True	2.000		6.037	2.838	2.089	1.036	32
+speed_v2p0_ep009.npz	speed_v2p0	target_speed	39	True	2.000		2.319	2.483	2.153	1.239	32
+speed_v2p0_ep010.npz	speed_v2p0	target_speed	42	True	2.000		1.930	1.274	2.048	1.220	32
+speed_v2p0_ep011.npz	speed_v2p0	target_speed	41	True	2.000		2.894	-7.635	2.122	1.241	32
+speed_v2p5_ep000.npz	speed_v2p5	target_speed	33	True	2.500		2.065	1.061	2.583	1.375	32
+speed_v2p5_ep001.npz	speed_v2p5	target_speed	28	True	2.500		6.360	4.355	2.626	1.282	32
+speed_v2p5_ep002.npz	speed_v2p5	target_speed	28	True	2.500		0.551	1.912	2.570	1.177	32
+speed_v2p5_ep003.npz	speed_v2p5	target_speed	29	True	2.500		2.512	-2.335	2.586	1.296	32
+speed_v2p5_ep004.npz	speed_v2p5	target_speed	30	True	2.500		7.576	-0.917	2.601	1.301	32
+speed_v2p5_ep005.npz	speed_v2p5	target_speed	32	True	2.500		4.705	6.266	2.555	1.384	32
+speed_v2p5_ep006.npz	speed_v2p5	target_speed	28	True	2.500		1.745	-4.727	2.617	1.268	32
+speed_v2p5_ep007.npz	speed_v2p5	target_speed	28	True	2.500		2.926	-0.145	2.633	1.277	32
+speed_v2p5_ep008.npz	speed_v2p5	target_speed	24	True	2.500		6.794	6.066	2.594	1.207	32
+speed_v2p5_ep009.npz	speed_v2p5	target_speed	28	True	2.500		5.818	5.714	2.633	1.277	32
+speed_v2p5_ep010.npz	speed_v2p5	target_speed	26	True	2.500		5.516	-5.791	2.609	1.252	32
+speed_v2p5_ep011.npz	speed_v2p5	target_speed	25	True	2.500		6.322	-6.278	2.542	1.252	32
+speed_v3p0_ep000.npz	speed_v3p0	target_speed	27	True	3.000		2.065	1.061	3.095	1.463	32
+speed_v3p0_ep001.npz	speed_v3p0	target_speed	29	True	3.000		4.880	3.138	3.150	1.570	32
+speed_v3p0_ep002.npz	speed_v3p0	target_speed	28	True	3.000		8.348	4.503	3.099	1.553	32
+speed_v3p0_ep003.npz	speed_v3p0	target_speed	31	True	3.000		3.578	8.807	3.117	1.514	32
+speed_v3p0_ep004.npz	speed_v3p0	target_speed	29	True	3.000		1.862	0.265	3.099	1.506	32
+speed_v3p0_ep005.npz	speed_v3p0	target_speed	28	True	3.000		2.809	2.475	3.055	1.455	32
+speed_v3p0_ep006.npz	speed_v3p0	target_speed	27	True	3.000		8.462	1.519	3.115	1.462	32
+speed_v3p0_ep007.npz	speed_v3p0	target_speed	29	True	3.000		4.635	-0.397	3.130	1.604	32
+speed_v3p0_ep008.npz	speed_v3p0	target_speed	28	True	3.000		3.089	-8.635	3.074	1.551	32
+speed_v3p0_ep009.npz	speed_v3p0	target_speed	27	True	3.000		7.648	2.366	3.122	1.484	32
+speed_v3p0_ep010.npz	speed_v3p0	target_speed	31	True	3.000		4.613	0.796	3.142	1.582	32
+speed_v3p0_ep011.npz	speed_v3p0	target_speed	28	True	3.000		6.322	-6.278	3.046	1.632	32
+speed_v3p5_ep000.npz	speed_v3p5	target_speed	30	True	3.500		2.065	1.061	3.563	1.815	32
+speed_v3p5_ep001.npz	speed_v3p5	target_speed	33	True	3.500		3.472	4.120	3.541	1.955	32
+speed_v3p5_ep002.npz	speed_v3p5	target_speed	33	True	3.500		4.270	3.025	3.560	2.027	32
+speed_v3p5_ep003.npz	speed_v3p5	target_speed	32	True	3.500		6.967	-4.546	3.645	1.985	32
+speed_v3p5_ep004.npz	speed_v3p5	target_speed	33	True	3.500		3.619	-0.975	3.799	2.246	32
+speed_v3p5_ep005.npz	speed_v3p5	target_speed	30	True	3.500		5.157	2.249	3.656	1.856	32
+speed_v3p5_ep006.npz	speed_v3p5	target_speed	33	True	3.500		4.026	-1.029	3.816	2.246	32
+speed_v3p5_ep007.npz	speed_v3p5	target_speed	28	True	3.500		3.234	-0.714	3.574	1.819	32
+speed_v3p5_ep008.npz	speed_v3p5	target_speed	33	True	3.500		3.634	-5.547	3.710	2.079	32
+speed_v3p5_ep009.npz	speed_v3p5	target_speed	32	True	3.500		1.803	-5.401	3.626	1.819	32
+speed_v3p5_ep010.npz	speed_v3p5	target_speed	33	True	3.500		8.015	-5.020	3.631	2.085	32
+speed_v3p5_ep011.npz	speed_v3p5	target_speed	34	True	3.500		1.505	-0.015	3.743	2.298	32
+speed_v4p0_ep000.npz	speed_v4p0	target_speed	41	True	4.000		2.065	1.061	4.182	3.092	32
+speed_v4p0_ep001.npz	speed_v4p0	target_speed	39	True	4.000		3.043	2.282	4.223	3.070	32
+speed_v4p0_ep002.npz	speed_v4p0	target_speed	40	True	4.000		1.127	-1.617	4.217	3.143	32
+speed_v4p0_ep003.npz	speed_v4p0	target_speed	41	True	4.000		3.258	1.311	4.165	3.086	32
+speed_v4p0_ep004.npz	speed_v4p0	target_speed	42	True	4.000		5.292	-6.126	4.175	3.073	32
+speed_v4p0_ep005.npz	speed_v4p0	target_speed	41	True	4.000		1.785	3.990	4.203	3.048	32
+speed_v4p0_ep006.npz	speed_v4p0	target_speed	41	True	4.000		7.643	-3.989	4.198	3.085	32
+speed_v4p0_ep007.npz	speed_v4p0	target_speed	41	True	4.000		4.785	-0.586	4.202	3.080	32
+speed_v4p0_ep008.npz	speed_v4p0	target_speed	42	True	4.000		0.428	1.482	4.159	3.152	32
+speed_v4p0_ep009.npz	speed_v4p0	target_speed	42	True	4.000		3.565	-4.204	4.197	3.183	32
+speed_v4p0_ep010.npz	speed_v4p0	target_speed	41	True	4.000		2.416	-1.716	4.192	3.097	32
+speed_v4p0_ep011.npz	speed_v4p0	target_speed	41	True	4.000		8.607	-0.920	4.192	3.088	32
+speed_v4p2_ep000.npz	speed_v4p2	target_speed	57	True	4.200		2.065	1.061	4.450	4.590	32
+speed_v4p2_ep001.npz	speed_v4p2	target_speed	59	True	4.200		2.925	-4.942	4.440	4.588	32
+speed_v4p2_ep002.npz	speed_v4p2	target_speed	49	True	4.200		4.602	-6.614	4.372	3.776	32
+speed_v4p2_ep003.npz	speed_v4p2	target_speed	57	True	4.200		4.310	2.010	4.445	4.590	32
+speed_v4p2_ep004.npz	speed_v4p2	target_speed	43	True	4.200		4.114	-2.201	4.295	3.381	32
+speed_v4p2_ep005.npz	speed_v4p2	target_speed	51	True	4.200		3.486	-7.008	4.383	3.663	32
+speed_v4p2_ep006.npz	speed_v4p2	target_speed	42	True	4.200		5.591	-6.317	4.261	3.286	32
+speed_v4p2_ep007.npz	speed_v4p2	target_speed	65	True	4.200		1.327	1.559	4.494	5.818	32
+speed_v4p2_ep008.npz	speed_v4p2	target_speed	44	True	4.200		7.722	-5.457	4.285	3.473	32
+speed_v4p2_ep009.npz	speed_v4p2	target_speed	49	True	4.200		6.048	7.238	4.396	3.609	32
+speed_v4p2_ep010.npz	speed_v4p2	target_speed	66	True	4.200		1.741	0.997	4.492	5.841	32
+speed_v4p2_ep011.npz	speed_v4p2	target_speed	66	True	4.200		4.517	-0.709	4.495	5.814	32

@@ -1,0 +1,71 @@
+# PACER-style baseline (Sec. 4.1): a window of future waypoints with a dense time-indexed tracking reward,
+# trained with the initialization of the SoLO recipe.
+task: HumanoidTrajWindow
+episode_length: 80                       # control steps
+
+num_waypoints: 10
+waypoint_dt: 0.5                         # s between waypoints
+reward: tracking                         # exp(-k d^2) on the distance d to the time-indexed trajectory point
+tracking_reward_scale: 2.0               # k (1/m^2)
+tracking_fail_distance: 4.0              # m; the episode ends beyond this distance
+
+# random trajectory of an episode
+speed_range: [0.5, 5.5]                  # m/s
+traj_accel_max: 4.0                      # m/s^2
+traj_turn_rate_max: 3.5                  # rad/s
+traj_sharp_turn_prob: 0.1                # probability of an arbitrary turn at a vertex
+traj_num_verts: 101
+
+# settings of the underlying goal-reach task; its goal is drawn but not used by this baseline
+goal_distance_range: [1.5, 10.0]
+goal_heading_max: 1.3089969389957472
+arrival_threshold: 0.3
+graded_threshold: False
+terminate_on_reach: False
+terminate_on_distance_increase: False
+arena_half_extent: [30.5, 13.0]          # m; an episode ends when the root leaves this rectangle around the origin
+
+# initialization
+library_dir: "./libraries/reference_states_base"
+library_sampling: speed_balanced
+library_speed_bin_width: 0.5             # m/s
+library_speed_max: 5.0                   # m/s
+random_spawn_yaw: True
+
+# ---- simulation and frozen PULSE prior (identical for every task) ----
+num_envs: 1024
+env_spacing: 35
+motion_file: "./sample_data/amass_isaac_simple_run_upright_slim.pkl"  # PULSE reference motions
+models: ['output/HumanoidIm/pulse_vae_iclr/Humanoid.pth']             # frozen PULSE prior
+embedding_size: 32               # latent dimension = action dimension
+embedding_norm: 1
+use_vae_prior: True              # actions are residuals on the mean of the learned prior
+distill_model_config:
+  embedding_norm: 1
+  embedding_size: 32
+  fut_tracks_dropout: False
+  fut_tracks: False
+  trajSampleTimestepInv: 5
+  numTrajSamples: 10
+  z_activation: "silu"
+  z_type: "vae"
+
+control_mode: "isaac_pd"
+power_scale: 1.0
+controlFrequencyInv: 2           # 30 Hz control on 60 Hz physics
+stateInit: "Random"
+hybridInitProb: 0.5
+numAMPObsSteps: 2
+ampRootHeightObs: False
+local_root_obs: True
+shape_resampling_interval: 250   # epochs between re-draws of the cached reference motions
+key_bodies: ["R_Ankle", "L_Ankle", "R_Toe", "L_Toe", "R_Wrist", "L_Wrist", "R_Hand", "L_Hand"]
+contact_bodies: ["R_Ankle", "L_Ankle", "R_Toe", "L_Toe"]
+terminationHeight: 0.15          # a fall: a non-foot body below this height (m) and in contact
+enableEarlyTermination: True
+enableTaskObs: True
+enable_debug_vis: False
+plane:
+  staticFriction: 0.1
+  dynamicFriction: 0.1
+  restitution: 0.1

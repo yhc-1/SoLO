@@ -1,0 +1,86 @@
+# Evaluation of the window baseline: the plan of env_path_follow.yaml, conveyed as a window of waypoints.
+task: HumanoidPathFollowWindow
+episode_length: 3000                     # control steps
+
+num_waypoints: 10
+waypoint_dt: 0.5                         # s; waypoints are spaced by the commanded speed times waypoint_dt
+
+# path
+course_file: null                        # .npz with vertices ref_xy; null: a straight line of straight_length
+straight_length: 100.0                   # m
+
+# fixed-lookahead planner: the goal is d_s ahead of the projection of the root onto the path,
+# d_s = clip(v_ref(s) * lookahead_horizon_steps * dt, lookahead_min, lookahead_max)
+lookahead_min: 2.0                       # m
+lookahead_max: 8.0                       # m
+lookahead_horizon_steps: 40
+stanley_gain: 0.0                        # > 0: shift the goal against the cross-track error
+
+# time-indexed reference: the goal is the reference point advancing along the path at reference_speed
+time_indexed: False
+reference_speed: 3.0                     # V (m/s)
+
+# timed trajectory tracking: path vertex j is due at control step j; MPPI plans the speed
+timed_tracking: False
+speed_min: 1.0                           # m/s
+speed_cap: 5.5                           # m/s, realized top speed of the method
+speed_cap_file: null                     # .npz with a per-arc cap (s, v), written by the backoff
+speed_calibration: [-0.110, 1.544, 0.269]  # (a2, a1, a0) of v(d_s) = a2 d_s^2 + a1 d_s + a0
+mppi_seed: 42                            # seed of the planner's sampling noise
+
+# recording
+record_dir: null                         # directory for one .npz per episode; null: no recording
+record_label: "episode"
+
+# settings of the underlying goal-reach task; the goal drawn at a reset is replaced by the planner's
+goal_distance_range: [1.5, 10.0]
+goal_heading_max: 1.3089969389957472
+reward: sparse                           # recorded only
+reach_reward: 100.0
+arrival_threshold: 0.3
+graded_threshold: False
+terminate_on_reach: False
+terminate_on_distance_increase: False
+
+# initialization: a uniformly drawn library state, rotated to the initial direction of the path
+library_dir: "./libraries/reference_states_base"
+library_sampling: uniform
+random_spawn_yaw: False
+
+# ---- simulation and frozen PULSE prior (identical for every task) ----
+num_envs: 1
+env_spacing: 60
+motion_file: "./sample_data/amass_isaac_simple_run_upright_slim.pkl"  # PULSE reference motions
+models: ['output/HumanoidIm/pulse_vae_iclr/Humanoid.pth']             # frozen PULSE prior
+embedding_size: 32               # latent dimension = action dimension
+embedding_norm: 1
+use_vae_prior: True              # actions are residuals on the mean of the learned prior
+distill_model_config:
+  embedding_norm: 1
+  embedding_size: 32
+  fut_tracks_dropout: False
+  fut_tracks: False
+  trajSampleTimestepInv: 5
+  numTrajSamples: 10
+  z_activation: "silu"
+  z_type: "vae"
+
+control_mode: "isaac_pd"
+power_scale: 1.0
+controlFrequencyInv: 2           # 30 Hz control on 60 Hz physics
+stateInit: "Random"
+hybridInitProb: 0.5
+numAMPObsSteps: 2
+ampRootHeightObs: False
+local_root_obs: True
+shape_resampling_interval: 250   # epochs between re-draws of the cached reference motions
+key_bodies: ["R_Ankle", "L_Ankle", "R_Toe", "L_Toe", "R_Wrist", "L_Wrist", "R_Hand", "L_Hand"]
+contact_bodies: ["R_Ankle", "L_Ankle", "R_Toe", "L_Toe"]
+terminationHeight: 0.15          # a fall: a non-foot body below this height (m) and in contact
+enableEarlyTermination: True
+enableTaskObs: True
+enable_debug_vis: False
+plane:
+  staticFriction: 0.1
+  dynamicFriction: 0.1
+  restitution: 0.1

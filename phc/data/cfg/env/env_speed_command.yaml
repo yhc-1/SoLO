@@ -1,0 +1,49 @@
+# Low level of the PULSE pipeline baseline (Sec. 4.1): tracks a commanded forward speed v and turn rate omega
+# with a dense Gaussian speed-and-yaw-rate reward.
+task: HumanoidSpeedCommand
+episode_length: 500              # control steps
+
+speed_range: [0.5, 5.5]          # commanded v (m/s)
+turn_rate_range_deg: [15, 75]    # magnitude of the commanded omega (deg/s)
+reward_sigma_speed: 1.0          # m/s
+reward_sigma_turn_rate: 0.785    # rad/s
+init_speed_max: 2.0              # the initial planar root velocity is uniform in [-max, max]^2 (m/s)
+arena_half_extent: [30.5, 13.0]  # m; an episode ends when the root leaves this rectangle around the origin
+
+# ---- simulation and frozen PULSE prior (identical for every task) ----
+num_envs: 1024
+env_spacing: 35
+motion_file: "./sample_data/amass_isaac_simple_run_upright_slim.pkl"  # PULSE reference motions
+models: ['output/HumanoidIm/pulse_vae_iclr/Humanoid.pth']             # frozen PULSE prior
+embedding_size: 32               # latent dimension = action dimension
+embedding_norm: 1
+use_vae_prior: True              # actions are residuals on the mean of the learned prior
+distill_model_config:
+  embedding_norm: 1
+  embedding_size: 32
+  fut_tracks_dropout: False
+  fut_tracks: False
+  trajSampleTimestepInv: 5
+  numTrajSamples: 10
+  z_activation: "silu"
+  z_type: "vae"
+
+control_mode: "isaac_pd"
+power_scale: 1.0
+controlFrequencyInv: 2           # 30 Hz control on 60 Hz physics
+stateInit: "Random"
+hybridInitProb: 0.5
+numAMPObsSteps: 2
+ampRootHeightObs: False
+local_root_obs: True
+shape_resampling_interval: 250   # epochs between re-draws of the cached reference motions
+key_bodies: ["R_Ankle", "L_Ankle", "R_Toe", "L_Toe", "R_Wrist", "L_Wrist", "R_Hand", "L_Hand"]
+contact_bodies: ["R_Ankle", "L_Ankle", "R_Toe", "L_Toe"]
+terminationHeight: 0.15          # a fall: a non-foot body below this height (m) and in contact
+enableEarlyTermination: True
+enableTaskObs: True
+enable_debug_vis: False
+plane:
+  staticFriction: 0.1
+  dynamicFriction: 0.1
+  restitution: 0.1

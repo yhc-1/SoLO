@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.vscode/
+
+# third-party downloads (see README, "Installation")
+data/smpl
+sample_data
+output
+
+# experiment outputs
+runs/
+path_following/regenerated/
+trajectory_tracking/trajectories_regenerated/
+wandb/
