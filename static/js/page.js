@@ -34,6 +34,12 @@
       title.textContent = (at + 1) + " / " + slides.length + "  ·  " + slides[at].dataset.title;
       if (!still) play(slides[at].querySelector("video"));
     }
+    // a clip that reaches its end hands over to the next one; after the last comes the first
+    slides.forEach(function (s) {
+      var v = s.querySelector("video");
+      v.loop = false;
+      v.addEventListener("ended", function () { if (s === slides[at]) go(at + 1); });
+    });
     c.querySelector("[data-prev]").addEventListener("click", function () { go(at - 1); });
     c.querySelector("[data-next]").addEventListener("click", function () { go(at + 1); });
     // a horizontal swipe on a touch screen switches the slide
