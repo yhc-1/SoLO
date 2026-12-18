@@ -1,4 +1,4 @@
-// Clips play (muted) while they are on screen and pause when they leave; the carousel switches between the two courses of Figure 8.
+// Clips play (muted) while they are on screen and pause when they leave; a carousel switches between its clips with the arrows, the arrow keys or a swipe.
 (function () {
   var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var videos = Array.prototype.slice.call(document.querySelectorAll("video"));
@@ -36,6 +36,15 @@
     }
     c.querySelector("[data-prev]").addEventListener("click", function () { go(at - 1); });
     c.querySelector("[data-next]").addEventListener("click", function () { go(at + 1); });
+    // a horizontal swipe on a touch screen switches the slide
+    var x0 = null, y0 = null;
+    c.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+    c.addEventListener("touchend", function (e) {
+      if (x0 === null) return;
+      var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+      x0 = null;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > 1.5 * Math.abs(dy)) go(at + (dx < 0 ? 1 : -1));
+    }, { passive: true });
     c.addEventListener("keydown", function (e) {
       if (e.key === "ArrowLeft") go(at - 1);
       if (e.key === "ArrowRight") go(at + 1);
