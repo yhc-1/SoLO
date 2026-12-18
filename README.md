@@ -24,6 +24,7 @@ policies drive come from PULSE and [PHC](https://github.com/ZhengyiLuo/PHC). See
 | `train.py` | trains any of the three methods |
 | [`path_following/`](path_following/README.md) | **path-following benchmark**: course generator, the 50 generated courses, evaluation and scoring (Sec. 4.2; Table 1, Figure 7) |
 | [`trajectory_tracking/`](trajectory_tracking/README.md) | **timed trajectory tracking**: preparation script, the 1,300 trajectories, MPPI evaluation with backoff, scoring (Sec. 4.3; Table 2, Figure 9) |
+| [`demo/`](#demo-drive-the-humanoid-and-race) | **playable demo**: drive the humanoid from the keyboard with any of the three methods, and race them on walled courses |
 | `experiments/methods.py` | the three methods compared: interface, checkpoint, training recipe |
 | `checkpoints/` | trained weights of the three methods |
 | `libraries/` | reference-state libraries used for initialization |
@@ -132,6 +133,41 @@ Compute, on one RTX 6000 Ada GPU with 7 parallel rollouts: the 2,500 path-follow
 of one method for Table 1 take 10 to 16 hours and one tracking pass of a method over the
 1,300 trajectories takes 3 to 10 hours.
 
+## Demo: drive the humanoid and race
+
+In the demo the three methods are commanded like a game character, by a direction and a speed, and each
+interface is fed from that same command: SoLO gets one goal in the commanded direction at the lookahead that
+conveys the commanded speed, PACER gets its waypoints on the straight line in that direction, spaced by the
+speed, and PULSE gets the speed and the pure-pursuit turn rate towards the direction.
+
+```bash
+# drive from the keyboard in the viewer window, camera behind the humanoid (needs a display); solo, pacer or pulse
+python demo/play.py solo
+
+# the same from a timed key script, headless and recorded
+python demo/play.py solo --keys demo/abrupt.keys --out runs/demo_play/solo
+```
+
+| key | command |
+|---|---|
+| `W` / `S` | speed up / down by 1 m/s (1.5 to 5 m/s) |
+| `A` / `D` | turn 90° left / right |
+| `Q` / `E` | turn 45° left / right |
+| left `SHIFT` | sprint (5 m/s) on / off |
+| `TAB` | camera behind the humanoid / first person (viewer) |
+
+The race puts every method on a walled course, a corridor 2.5 m wide around a course of the path-following
+benchmark, once per commanded speed from 2 to 5.5 m/s. A scripted player steers along the centre line and
+holds the commanded speed; a fall or a touch of a wall costs a 2 s restart at rest on the centre line. The
+ranking by time to the end is printed and `--plot` draws all runs from above.
+
+```bash
+python demo/race.py --course bezier100_s1216 --gpus 0 1 2 --plot race.png     # 3 methods x 8 speeds
+```
+
+The races of the [project page](https://yhc-1.github.io/SoLO/) are the courses `bezier100_s1216`, `s1509`,
+`s413`, `s484`, `s1612`, `s619`, `s1622` and `s1528`.
+
 ## Training
 
 ```bash
@@ -167,6 +203,7 @@ python trajectory_tracking/score.py --methods solo --checkpoints runs/retrained 
 | `phc/env/tasks/humanoid_goal_reach.py` | **SoLO mid-level training task**: 4-D goal observation, sparse reach reward, distance-graded arrival threshold, reference-state library with speed-balanced sampling, terminations |
 | `phc/env/tasks/humanoid_path_follow.py` | **high-level planners** driving the single goal: lookahead dispatcher, time-indexed reference, MPPI timed tracking; episode recorder |
 | `phc/env/tasks/mppi_planner.py` | MPPI speed planner |
+| `phc/env/tasks/drive.py` | demo: direction-and-speed command from the keyboard, a key script or a scripted course player |
 | `phc/env/tasks/humanoid_traj_window.py` | training task of the PACER-style window baseline |
 | `phc/env/tasks/humanoid_path_follow_window.py` | the same planners for the window baseline |
 | `phc/env/tasks/humanoid_speed_command.py` | (v, ω) command low level of the PULSE pipeline |

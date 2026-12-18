@@ -8,6 +8,7 @@ import os
 import numpy as np
 import torch
 
+from phc.env.tasks.drive import REST_SPEED, load_drive
 from phc.env.tasks.humanoid_goal_reach import HumanoidGoalReach, rotate_about_z
 from phc.env.tasks.mppi_planner import MIN_LOOKAHEAD, MPPISpeedPlanner
 from phc.utils import torch_utils
@@ -51,6 +52,9 @@ class HumanoidPathFollow(HumanoidGoalReach):
     the path is complete, on a fall or at the episode budget. The humanoid starts at the path start in a
     library state rotated to the initial path direction. With `record_dir` every episode is saved as an .npz
     file.
+
+    With `drive_file` there is no path: the goal is placed in a commanded direction at the lookahead that
+    conveys a commanded speed (the drive demo, phc/env/tasks/drive.py).
     """
 
     def __init__(self, cfg, sim_params, physics_engine, device_type, device_id, headless):
@@ -80,8 +84,8 @@ class HumanoidPathFollow(HumanoidGoalReach):
         self._planned_speed = None
         self._speed_cap_s = None
         self._speed_cap_v = None
+        self._calibration = tuple(float(a) for a in env_cfg["speed_calibration"])
         if self._timed_tracking:
-            self._calibration = tuple(float(a) for a in env_cfg["speed_calibration"])
             self._planned_speed = torch.full((self.num_envs,), float(env_cfg["speed_min"]), device=self.device)
             speed_cap = None
             if env_cfg["speed_cap_file"]:
@@ -102,6 +106,14 @@ class HumanoidPathFollow(HumanoidGoalReach):
                 speed_cap=speed_cap,
                 seed=int(env_cfg["mppi_seed"]),
             )
+
+        self._drive = None
+        if env_cfg["drive_file"]:
+            self._drive = load_drive(str(env_cfg["drive_file"]), self.device, self.gym, self.viewer)
+            self._drive_last = (0.0, 0.0)  # command in force during the last control step
+            self._planned_speed = torch.zeros(self.num_envs, device=self.device)
+            # restarts are drawn from the library states at rest
+            self._library_cells = [torch.where(torch.norm(self._lib_root_vel[:, :2], dim=-1) < REST_SPEED)[0]]
 
         self._record_dir = str(env_cfg["record_dir"] or "")
         self._record_label = str(env_cfg["record_label"])
@@ -195,14 +207,21 @@ class HumanoidPathFollow(HumanoidGoalReach):
         self._arc[env_ids] = 0.0
         self._arc_max[env_ids] = 0.0
         self._path_complete[env_ids] = False
+        if self._drive is not None:
+            self._drive.restart()
         self._update_goal(env_ids)
 
     def post_physics_step(self):
         """After the step: record it, then set the goal of the environments that continue."""
         super().post_physics_step()
+        if self._drive is not None:
+            self._drive.steps += 1
         if self._record_dir:
             self._record_step()
             self._save_finished_episodes()
+        if self._drive is not None and self._drive.done and bool(self.reset_buf[0].item()):
+            print("[drive] finished", flush=True)
+            os._exit(0)  # a drive runs over many episodes: it ends here, not at an episode count
         # the goal set here enters the observation of the next control step
         active = ~self._path_complete & (self.reset_buf == 0)
         if bool(active.any().item()):
@@ -214,10 +233,22 @@ class HumanoidPathFollow(HumanoidGoalReach):
         self._reached[~self._path_complete] = False
         super()._compute_reset()
         self.reset_buf[self._path_complete] = 1
+        if self._drive is not None and self._drive.touches_wall(self._humanoid_root_states_list[0][0, 0:2]):
+            self.reset_buf[0] = 1
 
     def _update_goal(self, env_ids):
         """Set the goal of the given environments from their current root position."""
         root_xy = self._humanoid_root_states_list[0][env_ids, 0:2]
+        if self._drive is not None:
+            self._drive.advance(root_xy[0])
+            if self._drive.done:
+                self._path_complete[env_ids] = True
+            heading, speed = self._drive_command(env_ids)
+            self._drive_last = (float(heading[0].item()), float(speed[0].item()))
+            self._planned_speed[env_ids] = speed
+            direction = torch.stack([torch.cos(heading), torch.sin(heading)], dim=-1)
+            self._goal_xy[env_ids] = root_xy + self._calibrated_lookahead(speed).unsqueeze(-1) * direction
+            return
         s_cur = self._project(env_ids, root_xy)
         if self._timed_tracking:
             # progress along the path never moves backwards
@@ -273,13 +304,25 @@ class HumanoidPathFollow(HumanoidGoalReach):
         if self._speed_cap_s is not None:
             speed = torch.minimum(speed, self._interp(self._speed_cap_s, self._speed_cap_v, s_cur))
         self._planned_speed[env_ids] = speed
-        # invert the calibrated v(d_s) = a2 d_s^2 + a1 d_s + a0 on its rising branch
+        return self._path_at((s_cur + self._calibrated_lookahead(speed)).clamp(max=self._path_length))
+
+    def _calibrated_lookahead(self, speed):
+        """Lookahead that conveys `speed`: the calibrated v(d_s) = a2 d_s^2 + a1 d_s + a0 inverted on its rising branch."""
         a2, a1, a0 = self._calibration
         v_vertex = a0 - a1 * a1 / (4.0 * a2)
         vq = speed.clamp(max=v_vertex - 0.001)
         sq = torch.sqrt((a1 * a1 - 4.0 * a2 * (a0 - vq)).clamp(min=0.0))
-        lookahead = torch.minimum((-a1 + sq) / (2.0 * a2), (-a1 - sq) / (2.0 * a2)).clamp(min=MIN_LOOKAHEAD)
-        return self._path_at((s_cur + lookahead).clamp(max=self._path_length))
+        return torch.minimum((-a1 + sq) / (2.0 * a2), (-a1 - sq) / (2.0 * a2)).clamp(min=MIN_LOOKAHEAD)
+
+    def _update_camera(self):
+        """In the drive demo the viewer camera follows the humanoid along the commanded direction."""
+        drive = getattr(self, "_drive", None)
+        if drive is None or not drive.look(self._humanoid_root_states_list[0][0, 0:3]):
+            super()._update_camera()
+
+    def _drive_command(self, env_ids):
+        """Heading and speed commanded by the drive to the given environments."""
+        return self._drive.command(self._humanoid_root_states_list[0][env_ids, 0:2])
 
     @staticmethod
     def _interp(xk, yk, x):
@@ -327,6 +370,9 @@ class HumanoidPathFollow(HumanoidGoalReach):
             }
             if self._planned_speed is not None:
                 entry["v_cmd"] = float(self._planned_speed[e].item())
+            if self._drive is not None:
+                entry["drive_heading"], entry["drive_speed"] = self._drive_last
+                entry.update(self._drive.record())
             self._record_steps[e].append(entry)
 
     def _save_finished_episodes(self):

@@ -16,9 +16,14 @@ def _abs(path):
 
 
 def _run(args, gpu, log_path, timeout=None):
-    """Run phc/run_hydra.py with the given overrides on one GPU; return True on success."""
+    """Run phc/run_hydra.py with the given overrides on one GPU; return True on success.
+
+    The output goes to `log_path`, or to the terminal when it is None.
+    """
     env = dict(os.environ, CUDA_VISIBLE_DEVICES=str(gpu), HYDRA_FULL_ERROR="1", PYTHONUNBUFFERED="1")
     cmd = [sys.executable, "-u", "phc/run_hydra.py"] + args
+    if log_path is None:
+        return subprocess.run(cmd, cwd=ROOT, env=env).returncode == 0
     os.makedirs(os.path.dirname(log_path), exist_ok=True)
     with open(log_path, "w") as log:
         try:
@@ -29,10 +34,10 @@ def _run(args, gpu, log_path, timeout=None):
 
 
 def rollout(method, out_dir, gpu, seed, episode_length, extra, tag, log_path, timeout=None, checkpoint_path=None,
-            episodes=1):
+            episodes=1, headless=True):
     """Deterministic evaluation episodes of `method`, each recorded to `out_dir`/`tag`_ep<k>.npz.
 
-    `checkpoint_path` defaults to the released checkpoints/<method>.pth.
+    `checkpoint_path` defaults to the released checkpoints/<method>.pth. `headless=False` opens the viewer.
     """
     m = METHODS[method]
     out_dir = os.path.abspath(out_dir)
@@ -42,7 +47,7 @@ def rollout(method, out_dir, gpu, seed, episode_length, extra, tag, log_path, ti
             f"env={INTERFACES[m['interface']]}", f"env.episode_length={episode_length}",
             f"env.motion_file={_abs(MOTION_FILE)}", f"env.library_dir={_abs(LIBRARY_BASE)}",
             f"env.record_dir={out_dir}", f"env.record_label={tag}",
-            "test=True", "headless=True", f"seed={seed}",
+            "test=True", f"headless={headless}", f"seed={seed}",
             f"learning.params.config.player.games_num={episodes}",
             "+learning.params.config.player.determenistic=True",
             f"hydra.run.dir={out_dir}/hydra", *extra]

@@ -27,6 +27,9 @@ speed_cap_file: null                     # .npz with a per-arc cap (s, v), writt
 speed_calibration: [-0.110, 1.544, 0.269]  # (a2, a1, a0) of v(d_s) = a2 d_s^2 + a1 d_s + a0
 mppi_seed: 42                            # seed of the planner's sampling noise
 
+# drive demo (demo/): a commanded direction and speed replace the path
+drive_file: null                         # .npz written by demo/play.py or demo/race.py
+
 # recording
 record_dir: null                         # directory for one .npz per episode; null: no recording
 record_label: "episode"

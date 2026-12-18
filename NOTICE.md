@@ -90,7 +90,9 @@ Modified for SoLO:
 - `phc/env/tasks/humanoid_speed_command.py`
 - `phc/env/tasks/humanoid_traj_window.py`
 - `phc/env/tasks/mppi_planner.py`
+- `phc/env/tasks/drive.py`
 - `experiments/`
+- `demo/`
 - `train.py`
 - `path_following/*.py`
 - `trajectory_tracking/*.py`

@@ -1,0 +1,23 @@
+# abrupt commands: turns at a run and at a sprint, a quick weave, a sprint from a walk
+start_speed 2.0
+end 33.5
+2.0  W          # 2 -> 3 m/s
+4.0  A          # 90-degree turns at a run
+6.0  D
+8.0  SHIFT      # sprint
+10.0 Q          # 45-degree turns at a sprint
+11.5 E
+13.0 E
+14.5 Q
+15.5 SHIFT      # back to 3 m/s
+17.0 D
+19.5 A
+21.5 Q          # quick weave
+22.5 E
+23.5 E
+24.5 Q
+26.0 S          # 3 -> 2 -> 1.5 m/s
+26.4 S
+27.5 A          # 90-degree turn at a walk
+29.5 SHIFT      # sprint from a walk
+31.5 E

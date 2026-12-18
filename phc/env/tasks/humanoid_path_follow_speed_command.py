@@ -13,8 +13,8 @@ from phc.env.tasks.humanoid_speed_command import COMMAND_OBS_DIM, speed_command_
 class HumanoidPathFollowSpeedCommand(HumanoidPathFollow):
     """Converts the lookahead goal of `HumanoidPathFollow` into the (v, omega) command of `HumanoidSpeedCommand`.
 
-    omega is the pure-pursuit turn rate towards the goal; v is the planned speed in timed tracking and
-    `cruise_speed` otherwise.
+    omega is the pure-pursuit turn rate towards the goal; v is the planned speed in timed tracking, the
+    commanded speed in the drive demo and `cruise_speed` otherwise.
     """
 
     def __init__(self, cfg, sim_params, physics_engine, device_type, device_id, headless):
@@ -54,6 +54,8 @@ class HumanoidPathFollowSpeedCommand(HumanoidPathFollow):
         heading_error = torch.atan2(torch.sin(heading_error), torch.cos(heading_error))
         if self._timed_tracking:
             speed = self._planned_speed[env_ids].clone()
+        elif self._drive is not None:
+            speed = self._drive_command(env_ids)[1]
         else:
             speed = torch.full((env_ids.shape[0],), self._cruise_speed, device=self.device, dtype=torch.float32)
         self._speed_cmd[env_ids] = speed
